@@ -3,8 +3,9 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { ArrowLeft, Loader2, Search } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ArticleCard from "../components/ArticleCard";
+import SeoHead from "../components/SeoHead";
 import { useSearchArticles } from "../hooks/useQueries";
 
 export default function SearchPage() {
@@ -46,9 +47,19 @@ export default function SearchPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <SeoHead
+        title={debouncedQuery.trim() ? `Search: ${debouncedQuery}` : "Search"}
+        description={
+          debouncedQuery.trim()
+            ? `Search results for "${debouncedQuery}" on Knotixia — the free encyclopedia.`
+            : "Search thousands of articles on Knotixia — the free encyclopedia."
+        }
+        noindex={true}
+      />
+
       <Link
         to="/"
-        className="inline-flex items-center gap-2 text-muted-foreground hover:text-gold transition-colors font-sans text-sm mb-6"
+        className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors font-sans text-sm mb-6"
       >
         <ArrowLeft className="w-4 h-4" />
         Home
@@ -72,7 +83,7 @@ export default function SearchPage() {
           </div>
           <Button
             type="submit"
-            className="h-11 bg-navy text-parchment hover:bg-navy/80 font-sans"
+            className="h-11 bg-foreground text-background hover:bg-foreground/85 font-sans"
           >
             Search
           </Button>
@@ -127,7 +138,10 @@ export default function SearchPage() {
               </p>
               <p className="text-muted-foreground text-sm font-sans mt-1">
                 Try different keywords or{" "}
-                <Link to="/" className="text-gold hover:underline">
+                <Link
+                  to="/"
+                  className="text-foreground underline underline-offset-2 hover:text-muted-foreground"
+                >
                   browse the homepage
                 </Link>
                 .

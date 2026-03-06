@@ -2,14 +2,47 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ChevronRight, Loader2, Search } from "lucide-react";
+import { ChevronRight, Search } from "lucide-react";
 import { useState } from "react";
 import ArticleCard from "../components/ArticleCard";
 import CategoryBadge from "../components/CategoryBadge";
+import SeoHead from "../components/SeoHead";
 import {
   useGetAllCategories,
   useGetPublishedArticles,
 } from "../hooks/useQueries";
+
+const SITE_URL = "https://knotixia.caffeine.ai";
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Knotixia",
+  alternateName: "Knotixia Encyclopedia",
+  url: SITE_URL,
+  description:
+    "Knotixia — The Free Encyclopedia. Explore curated knowledge across science, history, technology, arts, and more.",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
+    },
+    "query-input": "required name=search_term_string",
+  },
+};
+
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Knotixia",
+  alternateName: "Knotixia Encyclopedia",
+  url: SITE_URL,
+  logo: `${SITE_URL}/assets/generated/knotixia-logo-transparent.dim_400x100.png`,
+  description:
+    "Knotixia — The Free Encyclopedia. Explore curated knowledge across science, history, technology, arts, and more.",
+  sameAs: [],
+};
 
 export default function HomePage() {
   const [query, setQuery] = useState("");
@@ -30,44 +63,54 @@ export default function HomePage() {
 
   return (
     <div className="w-full">
+      <SeoHead
+        description="Knotixia — The Free Encyclopedia. Explore curated knowledge across science, history, technology, arts, and more."
+        canonicalPath="/"
+        keywords="Knotixia, Knotixia encyclopedia, free encyclopedia, knowledge base, science articles, history articles, technology articles"
+        jsonLd={[websiteJsonLd, orgJsonLd]}
+      />
+
       {/* Hero Section */}
-      <section className="relative hero-gradient text-parchment py-20 md:py-28 overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: `url('/assets/generated/hero-pattern.dim_1600x600.jpg')`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        />
-        <div className="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <div className="inline-flex items-center gap-2 bg-gold/20 text-gold border border-gold/30 rounded-full px-4 py-1.5 mb-6 text-xs font-sans uppercase tracking-widest">
-            <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
+      <section
+        aria-label="Hero — search the encyclopedia"
+        className="bg-background border-b border-border py-16 md:py-24"
+      >
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+          <div className="inline-flex items-center gap-2 border border-border text-muted-foreground rounded-full px-4 py-1.5 mb-6 text-xs font-sans uppercase tracking-widest">
             The Free Encyclopedia
           </div>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold mb-4 text-balance leading-tight">
-            Knowledge, <span className="text-gold">Curated</span> & Connected
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold mb-4 text-balance leading-tight text-foreground">
+            Knowledge, <span className="text-foreground">Curated</span> &
+            Connected
           </h1>
-          <p className="text-parchment/70 text-lg mb-10 font-sans leading-relaxed max-w-xl mx-auto">
+          <p className="text-muted-foreground text-lg mb-10 font-sans leading-relaxed max-w-xl mx-auto">
             Explore a thoughtfully organized encyclopedia of articles across
             science, history, arts, and beyond.
           </p>
 
-          <form onSubmit={handleSearch} className="flex gap-3 max-w-xl mx-auto">
+          <form
+            onSubmit={handleSearch}
+            aria-label="Search encyclopedia articles"
+            className="flex gap-3 max-w-xl mx-auto"
+          >
             <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-parchment/50" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+              <label htmlFor="hero-search" className="sr-only">
+                Search articles, topics, people
+              </label>
               <Input
+                id="hero-search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search articles, topics, people…"
                 data-ocid="home.search_input"
-                className="pl-11 h-12 bg-white/10 border-white/20 text-parchment placeholder:text-parchment/40 focus:bg-white/15 focus:border-gold/60 focus:ring-gold/30 font-sans text-base rounded-lg"
+                className="pl-11 h-12 bg-background border-border text-foreground placeholder:text-muted-foreground focus:border-foreground/30 font-sans text-base"
               />
             </div>
             <Button
               type="submit"
               data-ocid="home.search_button"
-              className="h-12 px-6 bg-gold text-navy-deep hover:bg-gold/85 font-sans font-semibold rounded-lg"
+              className="h-12 px-6 bg-foreground text-background hover:bg-foreground/85 font-sans font-semibold"
             >
               Search
             </Button>
@@ -75,7 +118,10 @@ export default function HomePage() {
 
           {/* Quick category links */}
           {!catsLoading && categories && categories.length > 0 && (
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
+            <nav
+              aria-label="Browse by category"
+              className="mt-6 flex flex-wrap justify-center gap-2"
+            >
               {categories.slice(0, 6).map((cat) => (
                 <CategoryBadge
                   key={cat.id.toString()}
@@ -84,16 +130,22 @@ export default function HomePage() {
                   asLink
                 />
               ))}
-            </div>
+            </nav>
           )}
         </div>
       </section>
 
       {/* Featured Articles */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <section
+        aria-labelledby="featured-heading"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14"
+      >
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="font-display text-2xl font-bold text-foreground">
+            <h2
+              id="featured-heading"
+              className="font-display text-2xl font-bold text-foreground"
+            >
               Featured Articles
             </h2>
             <p className="text-muted-foreground text-sm font-sans mt-1">
@@ -102,7 +154,7 @@ export default function HomePage() {
           </div>
           <Link
             to="/admin"
-            className="text-sm font-sans text-muted-foreground hover:text-gold flex items-center gap-1 transition-colors"
+            className="text-sm font-sans text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
           >
             All Articles <ChevronRight className="w-4 h-4" />
           </Link>
@@ -131,7 +183,10 @@ export default function HomePage() {
           >
             <p className="text-muted-foreground font-sans">
               No articles yet.{" "}
-              <Link to="/admin/articles/new" className="text-gold underline">
+              <Link
+                to="/admin/articles/new"
+                className="text-foreground underline underline-offset-2"
+              >
                 Create the first one
               </Link>
             </p>
@@ -154,7 +209,10 @@ export default function HomePage() {
       </section>
 
       {/* Categories + Recent Articles */}
-      <section className="bg-secondary/40 border-y border-border py-14">
+      <section
+        aria-label="Browse categories and recent articles"
+        className="bg-secondary/40 border-y border-border py-14"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {/* Category Browser */}
@@ -181,7 +239,7 @@ export default function HomePage() {
                         <span className="font-sans text-sm font-medium text-foreground">
                           {cat.name}
                         </span>
-                        <ChevronRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-gold group-hover:translate-x-0.5 transition-all" />
+                        <ChevronRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
                       </Link>
                     ))
                   ) : (
@@ -236,7 +294,10 @@ export default function HomePage() {
       </section>
 
       {/* Stats strip */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <section
+        aria-label="Site statistics"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10"
+      >
         <div className="grid grid-cols-3 gap-4 text-center">
           {[
             { label: "Articles", value: articles?.length ?? 0 },
@@ -250,11 +311,8 @@ export default function HomePage() {
               ].length,
             },
           ].map((stat) => (
-            <div
-              key={stat.label}
-              className="py-5 px-4 border border-border rounded-lg bg-card"
-            >
-              <div className="font-display text-3xl font-bold text-navy">
+            <div key={stat.label} className="py-5 px-4 text-center">
+              <div className="font-display text-3xl font-bold text-foreground">
                 {stat.value}
               </div>
               <div className="text-sm text-muted-foreground font-sans mt-1">

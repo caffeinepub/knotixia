@@ -77,7 +77,7 @@ export default function CategoryBadge({
 
   const badge = (
     <span
-      className={`inline-flex items-center rounded-full font-sans font-medium ${cls} ${sizeClasses}`}
+      className={`inline-flex items-center rounded font-sans font-medium ${cls} ${sizeClasses}`}
     >
       {category}
     </span>

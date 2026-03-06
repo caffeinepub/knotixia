@@ -1,17 +1,13 @@
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link, useParams } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  Calendar,
-  ChevronRight,
-  Loader2,
-  Tag,
-  User,
-} from "lucide-react";
+import { ArrowLeft, Calendar, ChevronRight, Tag, User } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import CategoryBadge from "../components/CategoryBadge";
+import SeoHead from "../components/SeoHead";
 import { useGetArticleBySlug } from "../hooks/useQueries";
+
+const SITE_URL = "https://knotixia.caffeine.ai";
 
 interface TocItem {
   id: string;
@@ -137,7 +133,7 @@ export default function ArticlePage() {
         <Link to="/">
           <button
             type="button"
-            className="inline-flex items-center gap-2 text-gold hover:underline font-sans"
+            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground font-sans"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Home
@@ -147,29 +143,142 @@ export default function ArticlePage() {
     );
   }
 
+  const publishedDate =
+    article.createdAt > 0n
+      ? new Date(Number(article.createdAt)).toISOString()
+      : undefined;
+
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.summary,
+    image: article.coverImageUrl
+      ? article.coverImageUrl.startsWith("http")
+        ? article.coverImageUrl
+        : `${SITE_URL}${article.coverImageUrl}`
+      : undefined,
+    author: article.author
+      ? { "@type": "Person", name: article.author }
+      : undefined,
+    publisher: {
+      "@type": "Organization",
+      name: "Knotixia",
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/assets/generated/knotixia-logo-transparent.dim_400x100.png`,
+      },
+    },
+    datePublished: publishedDate,
+    dateModified: publishedDate,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/article/${article.slug}`,
+    },
+    keywords: article.tags.join(", "),
+    inLanguage: "en",
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Knotixia",
+      url: SITE_URL,
+    },
+  };
+
+  // BreadcrumbList for rich results in Google
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_URL,
+      },
+      ...(article.categories[0]
+        ? [
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: article.categories[0],
+              item: `${SITE_URL}/category/${article.categories[0].toLowerCase().replace(/\s+/g, "-")}`,
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: article.title,
+              item: `${SITE_URL}/article/${article.slug}`,
+            },
+          ]
+        : [
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: article.title,
+              item: `${SITE_URL}/article/${article.slug}`,
+            },
+          ]),
+    ],
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <SeoHead
+        title={article.title}
+        description={
+          article.summary ||
+          `Read about ${article.title} on Knotixia — the free encyclopedia.`
+        }
+        ogImage={article.coverImageUrl || undefined}
+        canonicalPath={`/article/${article.slug}`}
+        ogType="article"
+        publishedTime={publishedDate}
+        author={article.author || undefined}
+        keywords={article.tags.join(", ")}
+        jsonLd={[articleJsonLd, breadcrumbJsonLd]}
+      />
+
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-1.5 text-sm text-muted-foreground font-sans mb-6">
-        <Link to="/" className="hover:text-gold transition-colors">
-          Home
-        </Link>
-        <ChevronRight className="w-3.5 h-3.5" />
-        {article.categories[0] && (
-          <>
-            <Link
-              to="/category/$slug"
-              params={{
-                slug: article.categories[0].toLowerCase().replace(/\s+/g, "-"),
-              }}
-              className="hover:text-gold transition-colors"
-            >
-              {article.categories[0]}
+      <nav
+        aria-label="Breadcrumb"
+        className="flex items-center gap-1.5 text-sm text-muted-foreground font-sans mb-6"
+      >
+        <ol className="flex items-center gap-1.5 list-none p-0 m-0">
+          <li>
+            <Link to="/" className="hover:text-foreground transition-colors">
+              Home
             </Link>
+          </li>
+          {article.categories[0] && (
+            <>
+              <li aria-hidden="true">
+                <ChevronRight className="w-3.5 h-3.5" />
+              </li>
+              <li>
+                <Link
+                  to="/category/$slug"
+                  params={{
+                    slug: article.categories[0]
+                      .toLowerCase()
+                      .replace(/\s+/g, "-"),
+                  }}
+                  className="hover:text-foreground transition-colors"
+                >
+                  {article.categories[0]}
+                </Link>
+              </li>
+            </>
+          )}
+          <li aria-hidden="true">
             <ChevronRight className="w-3.5 h-3.5" />
-          </>
-        )}
-        <span className="text-foreground line-clamp-1">{article.title}</span>
+          </li>
+          <li aria-current="page">
+            <span className="text-foreground line-clamp-1">
+              {article.title}
+            </span>
+          </li>
+        </ol>
       </nav>
 
       <div className="flex gap-8 lg:gap-12">
@@ -177,10 +286,14 @@ export default function ArticlePage() {
         <article className="flex-1 min-w-0">
           {/* Cover image */}
           {article.coverImageUrl && (
-            <div className="w-full h-64 md:h-80 rounded-lg overflow-hidden mb-6 bg-parchment-dark">
+            <div className="w-full h-64 md:h-80 rounded overflow-hidden mb-6 bg-secondary">
               <img
                 src={article.coverImageUrl}
                 alt={article.title}
+                width={1200}
+                height={400}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -210,7 +323,7 @@ export default function ArticlePage() {
             <div className="flex flex-wrap items-center gap-5 mt-4 text-sm text-muted-foreground font-sans">
               {article.author && (
                 <span className="flex items-center gap-1.5">
-                  <div className="w-6 h-6 rounded-full bg-navy/10 border border-border flex items-center justify-center">
+                  <div className="w-6 h-6 rounded-full bg-secondary border border-border flex items-center justify-center">
                     <User className="w-3 h-3" />
                   </div>
                   <span className="font-medium text-foreground">
@@ -257,7 +370,7 @@ export default function ArticlePage() {
                   >
                     <Badge
                       variant="outline"
-                      className="font-sans text-xs cursor-pointer hover:border-gold hover:text-gold transition-colors"
+                      className="font-sans text-xs cursor-pointer hover:border-foreground hover:text-foreground transition-colors"
                     >
                       #{tag}
                     </Badge>
@@ -272,7 +385,7 @@ export default function ArticlePage() {
             <Link
               to="/admin/articles/edit/$id"
               params={{ id: article.id.toString() }}
-              className="text-sm text-muted-foreground hover:text-gold transition-colors font-sans underline underline-offset-2"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors font-sans underline underline-offset-2"
             >
               Edit this article
             </Link>
@@ -281,15 +394,18 @@ export default function ArticlePage() {
 
         {/* Table of Contents sidebar */}
         {toc.length > 0 && (
-          <aside className="hidden lg:block w-56 shrink-0">
+          <aside
+            aria-label="Table of contents"
+            className="hidden lg:block w-56 shrink-0"
+          >
             <div
               data-ocid="article.toc_panel"
-              className="sticky top-24 border border-border rounded-lg p-4 bg-card"
+              className="sticky top-24 border border-border rounded p-4 bg-card"
             >
-              <h3 className="text-xs uppercase tracking-widest text-muted-foreground font-sans font-medium mb-3">
+              <h2 className="text-xs uppercase tracking-widest text-muted-foreground font-sans font-medium mb-3">
                 Contents
-              </h3>
-              <nav className="space-y-0.5">
+              </h2>
+              <nav aria-label="Article sections" className="space-y-0.5">
                 {toc.map((item) => (
                   <a
                     key={item.id}
@@ -298,7 +414,7 @@ export default function ArticlePage() {
                       ${item.level === 3 ? "ml-3 text-xs" : ""}
                       ${
                         activeId === item.id
-                          ? "text-gold bg-gold/5 font-medium"
+                          ? "text-foreground bg-secondary font-medium"
                           : "text-muted-foreground hover:text-foreground"
                       }`}
                   >

@@ -1,17 +1,46 @@
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a2942" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <title>Knotixia — The Free Encyclopedia</title>
     <meta name="description" content="Knotixia is a curated encyclopedia of knowledge — thoughtfully organized, beautifully presented. Explore articles across science, history, arts, and more." />
+    <meta name="keywords" content="encyclopedia, knowledge, articles, science, history, arts, technology, nature" />
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Knotixia" />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content="Knotixia — The Free Encyclopedia" />
     <meta property="og:description" content="A curated encyclopedia of knowledge — thoughtfully organized, beautifully presented." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="/assets/generated/hero-pattern.dim_1600x600.jpg" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="600" />
+    <meta property="og:image:alt" content="Knotixia — The Free Encyclopedia" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Knotixia — The Free Encyclopedia" />
     <meta name="twitter:description" content="A curated encyclopedia of knowledge — thoughtfully organized, beautifully presented." />
+    <meta name="twitter:image" content="/assets/generated/hero-pattern.dim_1600x600.jpg" />
+    <!-- Favicons / brand icons -->
+    <link rel="icon" type="image/png" href="/assets/generated/knotixia-logo-transparent.dim_120x120.png" />
+    <link rel="apple-touch-icon" href="/assets/generated/knotixia-logo-transparent.dim_120x120.png" />
+    <!-- Sitemap -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <!-- Canonical for homepage -->
+    <link rel="canonical" href="https://knotixia.caffeine.ai/" />
+    <!-- Preconnect / DNS prefetch for performance -->
+    <link rel="dns-prefetch" href="https://blob.caffeine.ai" />
+    <!-- Preload critical fonts to eliminate render-blocking -->
+    <link rel="preload" href="/assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/assets/fonts/PlayfairDisplay-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/assets/fonts/CrimsonPro-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
   </head>
   <body>
+    <!-- Skip to main content for keyboard/screen-reader accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

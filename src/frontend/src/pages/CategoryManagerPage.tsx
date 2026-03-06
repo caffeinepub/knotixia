@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import SeoHead from "../components/SeoHead";
 import {
   useCreateCategory,
   useDeleteCategory,
@@ -264,6 +265,7 @@ export default function CategoryManagerPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <SeoHead title="Category Manager" noindex={true} />
       {/* Header */}
       <div className="flex items-center gap-4 mb-8">
         <Link to="/admin">
@@ -316,7 +318,7 @@ export default function CategoryManagerPage() {
           <Button
             type="submit"
             disabled={createMutation.isPending}
-            className="font-sans gap-2 bg-navy text-parchment hover:bg-navy/80"
+            className="font-sans gap-2 bg-foreground text-background hover:bg-foreground/85"
             data-ocid="category_manager.create_button"
           >
             {createMutation.isPending ? (

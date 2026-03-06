@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+
+# Block admin pages from indexing
+Disallow: /admin
+Disallow: /admin/
+
+# Allow Googlebot full access to content
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+# Allow images for Google Image Search
+User-agent: Googlebot-Image
+Allow: /assets/
+
+# Sitemap location
+Sitemap: https://knotixia.caffeine.ai/sitemap.xml

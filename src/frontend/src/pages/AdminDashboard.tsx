@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import SeoHead from "../components/SeoHead";
 import {
   useDeleteArticle,
   useGetAllArticles,
@@ -68,7 +69,7 @@ function ArticleRow({
           <Link
             to="/article/$slug"
             params={{ slug: article.slug }}
-            className="font-sans font-medium text-foreground hover:text-gold transition-colors line-clamp-1"
+            className="font-sans font-medium text-foreground hover:text-muted-foreground transition-colors line-clamp-1"
           >
             {article.title}
           </Link>
@@ -116,7 +117,7 @@ function ArticleRow({
           <Button
             variant="ghost"
             size="icon"
-            className="h-7 w-7 hover:text-gold"
+            className="h-7 w-7 hover:text-foreground"
             onClick={() => onToggle(article.id)}
             disabled={isToggling}
             data-ocid={`admin.article.toggle.${index}`}
@@ -233,6 +234,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <SeoHead title="Admin Dashboard" noindex={true} />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
@@ -247,7 +249,7 @@ export default function AdminDashboard() {
           <Link to="/admin/categories">
             <Button
               variant="outline"
-              className="font-sans gap-2 border-border hover:border-gold hover:text-gold"
+              className="font-sans gap-2 border-border hover:border-foreground hover:text-foreground"
             >
               <Tag className="w-4 h-4" />
               Categories
@@ -255,7 +257,7 @@ export default function AdminDashboard() {
           </Link>
           <Link to="/admin/articles/new">
             <Button
-              className="font-sans gap-2 bg-navy text-parchment hover:bg-navy/80"
+              className="font-sans gap-2 bg-foreground text-background hover:bg-foreground/85"
               data-ocid="admin.create_article_button"
             >
               <Plus className="w-4 h-4" />
@@ -272,7 +274,7 @@ export default function AdminDashboard() {
             icon: BookOpen,
             label: "Total Articles",
             value: articles?.length ?? 0,
-            color: "text-navy",
+            color: "text-foreground",
           },
           {
             icon: Eye,
@@ -331,7 +333,7 @@ export default function AdminDashboard() {
             <Link to="/admin/articles/new" className="mt-2 inline-block">
               <Button
                 size="sm"
-                className="mt-2 bg-navy text-parchment hover:bg-navy/80 font-sans"
+                className="mt-2 bg-foreground text-background hover:bg-foreground/85 font-sans"
               >
                 Create your first article
               </Button>

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- Homepage -->
+  <url>
+    <loc>https://knotixia.caffeine.ai/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/hero-pattern.dim_1600x600.jpg</image:loc>
+      <image:title>Knotixia — The Free Encyclopedia</image:title>
+    </image:image>
+  </url>
+
+  <!-- Category pages -->
+  <url>
+    <loc>https://knotixia.caffeine.ai/category/science</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/category/history</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/category/technology</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/category/arts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/category/nature</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/category/space</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/category/health</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/category/finance</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Article pages -->
+  <url>
+    <loc>https://knotixia.caffeine.ai/article/einsteins-theory-of-relativity-complete-guide</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/article-relativity.dim_1200x630.jpg</image:loc>
+      <image:title>Einstein's Theory of Relativity: A Complete Guide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/article/quantum-computing-explained-how-it-works</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/article-quantum-computing.dim_1200x630.jpg</image:loc>
+      <image:title>Quantum Computing Explained: How It Works</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/article/biodiversity-why-it-matters-and-how-to-protect-it</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/article-biodiversity.dim_1200x630.jpg</image:loc>
+      <image:title>Biodiversity: Why It Matters and How to Protect It</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/article/climate-change-causes-effects-solutions-2025</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/article-climate-change.dim_1200x630.jpg</image:loc>
+      <image:title>Climate Change: Causes, Effects, and Solutions 2025</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/article/renaissance-art-science-rebirth-of-human-thought</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/article-renaissance.dim_1200x630.jpg</image:loc>
+      <image:title>The Renaissance: Art, Science, and Rebirth of Human Thought</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/article/space-exploration-humanitys-journey-beyond-earth</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/article-space-exploration.dim_1200x630.jpg</image:loc>
+      <image:title>Space Exploration: Humanity's Journey Beyond Earth</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/article/artificial-intelligence-complete-guide-2025</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/article-artificial-intelligence.dim_1200x630.jpg</image:loc>
+      <image:title>Artificial Intelligence: Complete Guide 2025</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/article/ancient-rome-rise-glory-fall-greatest-empire</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/article-ancient-rome.dim_1200x630.jpg</image:loc>
+      <image:title>Ancient Rome: Rise, Glory and Fall of the Greatest Empire</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/article/dna-genetics-blueprint-of-life-explained</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/article-dna-genetics.dim_1200x630.jpg</image:loc>
+      <image:title>DNA and Genetics: The Blueprint of Life Explained</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/article/history-of-the-internet-arpanet-to-world-wide-web</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/article-internet-history.dim_1200x630.jpg</image:loc>
+      <image:title>History of the Internet: From ARPANET to the World Wide Web</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/article/world-war-ii-comprehensive-history-deadliest-conflict</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/article-world-war-2.dim_1200x630.jpg</image:loc>
+      <image:title>World War II: A Comprehensive History of the Deadliest Conflict</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/article/blockchain-technology-how-it-works-why-it-matters</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/article-blockchain.dim_1200x630.jpg</image:loc>
+      <image:title>Blockchain Technology: How It Works and Why It Matters</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/article/neuroscience-how-the-human-brain-works</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/article-neuroscience.dim_1200x630.jpg</image:loc>
+      <image:title>Neuroscience: How the Human Brain Works</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/article/renewable-energy-solar-wind-clean-energy-revolution</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/article-renewable-energy.dim_1200x630.jpg</image:loc>
+      <image:title>Renewable Energy: Solar, Wind, and the Clean Energy Revolution</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://knotixia.caffeine.ai/article/ancient-egypt-civilization-that-built-the-pyramids</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://knotixia.caffeine.ai/assets/generated/article-ancient-egypt.dim_1200x630.jpg</image:loc>
+      <image:title>Ancient Egypt: The Civilization That Built the Pyramids</image:title>
+    </image:image>
+  </url>
+
+</urlset>

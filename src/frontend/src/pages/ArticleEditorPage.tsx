@@ -14,6 +14,7 @@ import {
 import { ArrowLeft, Eye, EyeOff, Loader2, Save } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import SeoHead from "../components/SeoHead";
 import {
   useCreateArticle,
   useGetAllArticles,
@@ -157,6 +158,10 @@ export default function ArticleEditorPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <SeoHead
+        title={isEditing ? "Edit Article" : "New Article"}
+        noindex={true}
+      />
       {/* Header */}
       <div className="flex items-center gap-4 mb-8">
         <Link to="/admin">
@@ -404,7 +409,7 @@ export default function ArticleEditorPage() {
             <Button
               type="submit"
               disabled={isPending}
-              className="font-sans gap-2 bg-navy text-parchment hover:bg-navy/80"
+              className="font-sans gap-2 bg-foreground text-background hover:bg-foreground/85"
               data-ocid="article_editor.submit_button"
             >
               {isPending ? (
