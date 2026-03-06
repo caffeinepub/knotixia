@@ -13,6 +13,20 @@
     </image:image>
   </url>
 
+  <!-- Search page -->
+  <url>
+    <loc>https://knotixia.caffeine.ai/search</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Profile page -->
+  <url>
+    <loc>https://knotixia.caffeine.ai/profile</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
   <!-- Category pages -->
   <url>
     <loc>https://knotixia.caffeine.ai/category/science</loc>

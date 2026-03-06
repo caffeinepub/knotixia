@@ -14,6 +14,7 @@ import CategoryManagerPage from "./pages/CategoryManagerPage";
 import CategoryPage from "./pages/CategoryPage";
 // Pages
 import HomePage from "./pages/HomePage";
+import ProfilePage from "./pages/ProfilePage";
 import SearchPage from "./pages/SearchPage";
 
 // Root layout component
@@ -133,6 +134,12 @@ const categoryManagerRoute = createRoute({
   component: CategoryManagerPage,
 });
 
+const profileRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/profile",
+  component: ProfilePage,
+});
+
 const routeTree = rootRoute.addChildren([
   homeRoute,
   articleRoute,
@@ -142,6 +149,7 @@ const routeTree = rootRoute.addChildren([
   newArticleRoute,
   editArticleRoute,
   categoryManagerRoute,
+  profileRoute,
 ]);
 
 const router = createRouter({ routeTree });

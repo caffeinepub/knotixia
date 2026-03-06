@@ -28,9 +28,6 @@
       "suspicious": {
         "noExplicitAny": "off"
       },
-      "security": {
-        "noDangerouslySetInnerHtml": "off"
-      },
       "style": {
         "useConst": "off",
         "noNonNullAssertion": "off"

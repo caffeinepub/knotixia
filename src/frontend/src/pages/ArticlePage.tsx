@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import CategoryBadge from "../components/CategoryBadge";
 import SeoHead from "../components/SeoHead";
 import { useGetArticleBySlug } from "../hooks/useQueries";
+import { useRankSystem } from "../hooks/useRankSystem";
 
 const SITE_URL = "https://knotixia.caffeine.ai";
 
@@ -66,6 +67,36 @@ export default function ArticlePage() {
   const { data: article, isLoading, error } = useGetArticleBySlug(slug);
   const [activeId, setActiveId] = useState<string>("");
   const contentRef = useRef<HTMLDivElement>(null);
+  const adRef = useRef<HTMLDivElement>(null);
+  const { markArticleRead, incrementAdView } = useRankSystem();
+
+  // Mark article as read once loaded
+  useEffect(() => {
+    if (article?.slug) {
+      markArticleRead(article.slug);
+    }
+  }, [article?.slug, markArticleRead]);
+
+  // Increment ad view when the ad banner enters the viewport (once per article)
+  const articleIdForAd = article?.id;
+  useEffect(() => {
+    if (!articleIdForAd) return;
+    const el = adRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            incrementAdView();
+            observer.disconnect();
+          }
+        }
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [incrementAdView, articleIdForAd]);
 
   const toc = useMemo(() => {
     if (!article?.body) return [];
@@ -352,6 +383,7 @@ export default function ArticlePage() {
           <div ref={contentRef}>
             <div
               className="article-prose"
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: article body is admin-authored HTML, not user input
               dangerouslySetInnerHTML={{ __html: processedBody }}
             />
           </div>
@@ -379,6 +411,27 @@ export default function ArticlePage() {
               </div>
             </div>
           )}
+
+          {/* Ad banner */}
+          <div
+            ref={adRef}
+            data-ocid="article.ad_banner"
+            className="mt-8 rounded-lg border border-dashed border-border bg-secondary/30 px-6 py-5 text-center"
+            aria-label="Advertisement"
+          >
+            <p className="text-xs uppercase tracking-widest text-muted-foreground font-sans mb-1">
+              Advertisement
+            </p>
+            <p className="font-sans text-sm text-muted-foreground">
+              Support Knotixia — explore our sponsors and partners.
+            </p>
+            <Link
+              to="/profile"
+              className="inline-block mt-2 text-xs font-sans text-muted-foreground underline underline-offset-2 hover:text-foreground transition-colors"
+            >
+              Viewing ads earns you rank points
+            </Link>
+          </div>
 
           {/* Edit link */}
           <div className="mt-6 pt-4 border-t border-border">

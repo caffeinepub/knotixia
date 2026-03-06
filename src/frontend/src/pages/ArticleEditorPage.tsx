@@ -365,6 +365,7 @@ export default function ArticleEditorPage() {
               {body ? (
                 <div
                   className="article-prose"
+                  // biome-ignore lint/security/noDangerouslySetInnerHtml: preview of admin-authored HTML, not user input
                   dangerouslySetInnerHTML={{ __html: body }}
                 />
               ) : (

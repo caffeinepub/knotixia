@@ -1,8 +1,27 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
-import { Menu, Search, Settings, X } from "lucide-react";
+import {
+  Award,
+  LogIn,
+  LogOut,
+  Menu,
+  Search,
+  Settings,
+  User,
+  X,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useInternetIdentity } from "../hooks/useInternetIdentity";
+import { useRankSystem } from "../hooks/useRankSystem";
+
+const TIER_COLORS: Record<string, string> = {
+  Newcomer: "text-muted-foreground",
+  Explorer: "text-emerald-700",
+  Scholar: "text-blue-700",
+  Sage: "text-violet-700",
+  Grandmaster: "text-amber-600",
+};
 
 export default function Navbar() {
   const [query, setQuery] = useState("");
@@ -10,6 +29,12 @@ export default function Navbar() {
   const navigate = useNavigate();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
+  const { identity, login, clear, isLoggingIn, isInitializing } =
+    useInternetIdentity();
+  const { rankInfo } = useRankSystem();
+
+  const isLoggedIn = !!identity && !identity.getPrincipal().isAnonymous();
+  const tierColor = TIER_COLORS[rankInfo.tier] ?? "text-foreground";
 
   // Close menu on route change
   useEffect(() => {
@@ -93,6 +118,56 @@ export default function Navbar() {
               <Settings className="w-3.5 h-3.5" aria-hidden="true" />
               Admin
             </Link>
+
+            {/* Rank badge (profile link) */}
+            <Link
+              to="/profile"
+              data-ocid="nav.profile_link"
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-sm font-sans transition-colors hover:text-foreground ${
+                rankInfo.tier !== "Newcomer"
+                  ? tierColor
+                  : "text-muted-foreground"
+              }`}
+              title={`${rankInfo.tier} — ${rankInfo.score} pts`}
+            >
+              <Award className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="hidden lg:inline">{rankInfo.tier}</span>
+            </Link>
+
+            {/* Login / Logout */}
+            {isLoggedIn ? (
+              <div className="flex items-center gap-1">
+                <Link
+                  to="/profile"
+                  data-ocid="nav.user_link"
+                  className="flex items-center gap-1.5 px-2 py-1.5 text-sm font-sans text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <User className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={clear}
+                  data-ocid="nav.logout_button"
+                  className="font-sans text-muted-foreground hover:text-foreground gap-1.5 text-sm h-8"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  Sign out
+                </Button>
+              </div>
+            ) : (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={login}
+                disabled={isLoggingIn || isInitializing}
+                data-ocid="nav.login_button"
+                className="font-sans gap-1.5 text-sm h-8 ml-1"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                {isLoggingIn ? "Signing in…" : "Sign in"}
+              </Button>
+            )}
           </nav>
 
           {/* Mobile menu toggle */}
@@ -142,7 +217,7 @@ export default function Navbar() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search…"
-                data-ocid="nav.search_input"
+                data-ocid="nav.mobile_search_input"
                 className="pl-9 bg-background border-border text-foreground placeholder:text-muted-foreground focus:border-foreground/30 font-sans text-sm h-9"
               />
             </div>
@@ -158,16 +233,52 @@ export default function Navbar() {
             <Link
               to="/"
               className="px-2 py-2 text-muted-foreground hover:text-foreground text-sm font-sans"
+              data-ocid="nav.mobile_home_link"
             >
               Home
             </Link>
             <Link
               to="/admin"
               className="px-2 py-2 text-muted-foreground hover:text-foreground text-sm font-sans flex items-center gap-1.5"
+              data-ocid="nav.mobile_admin_link"
             >
               <Settings className="w-3.5 h-3.5" aria-hidden="true" />
               Admin
             </Link>
+            <Link
+              to="/profile"
+              data-ocid="nav.mobile_profile_link"
+              className={`px-2 py-2 text-sm font-sans flex items-center gap-1.5 ${
+                rankInfo.tier !== "Newcomer"
+                  ? tierColor
+                  : "text-muted-foreground"
+              }`}
+            >
+              <Award className="w-3.5 h-3.5" aria-hidden="true" />
+              My Rank: {rankInfo.tier}
+            </Link>
+            {isLoggedIn ? (
+              <button
+                type="button"
+                onClick={clear}
+                data-ocid="nav.mobile_logout_button"
+                className="px-2 py-2 text-muted-foreground hover:text-foreground text-sm font-sans flex items-center gap-1.5 text-left"
+              >
+                <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                Sign out
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={login}
+                disabled={isLoggingIn || isInitializing}
+                data-ocid="nav.mobile_login_button"
+                className="px-2 py-2 text-muted-foreground hover:text-foreground text-sm font-sans flex items-center gap-1.5 text-left disabled:opacity-50"
+              >
+                <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+                {isLoggingIn ? "Signing in…" : "Sign in"}
+              </button>
+            )}
           </div>
         </nav>
       )}
